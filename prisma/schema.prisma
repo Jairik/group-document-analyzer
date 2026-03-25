@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  // Note: In Prisma 7, the database URL is configured in prisma.config.ts
+  // (via datasource.url), not in this schema file.
+}
+
+model Document {
+  id         String   @id @default(cuid())
+  name       String
+  fileType   String
+  uploadedAt DateTime @default(now())
+  summary    String?
+  status     String   @default("processing") // processing | ready | error
+  errorMsg   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
